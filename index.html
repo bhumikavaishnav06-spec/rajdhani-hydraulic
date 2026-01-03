@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hydraulic Inventory Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dark">
+
+<!-- ================= LOGIN PAGE ================= -->
+<div id="loginPage">
+    <div class="login-box">
+        <h2>Rajdhani Inventory</h2>
+        <p>Please login to continue</p>
+
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+
+        <button onclick="login()">Login</button>
+
+        <p class="demo">
+            Admin : admin / admin123<br>
+            Viewer : viewer / view123
+        </p>
+    </div>
+</div>
+
+<!-- ================= DASHBOARD ================= -->
+<div id="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>Rajdhani</h2>
+        <a href="#">📊 Dashboard</a>
+        <a href="#">📦 Inventory</a>
+        <a href="#">📈 Analytics</a>
+        <a href="#">⚙ Settings</a>
+
+        <button class="theme-btn" onclick="toggleTheme()">🌙 Toggle Theme</button>
+        <button class="theme-btn" onclick="logout()">🚪 Logout</button>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <div class="header">
+            <h2>Hydraulic Inventory</h2>
+        </div>
+
+        <div class="container">
+            <!-- ADD ITEM (ADMIN ONLY) -->
+<div id="addBox">
+    <h3>Add Hydraulic Item</h3>
+
+    <input type="text" id="newID" placeholder="Item ID (HOS-005)">
+    <input type="text" id="newName" placeholder="Hydraulic Item Name">
+    <input type="number" id="newQty" placeholder="Quantity">
+
+    <button onclick="addItem()">➕ Add Item</button>
+</div>
+
+
+            <!-- KPI -->
+            <div class="analytics">
+                <div class="card">Total Items <p id="totalCount">0</p></div>
+                <div class="card red">Low Stock <p id="lowCount">0</p></div>
+                <div class="card green">Healthy <p id="okCount">0</p></div>
+            </div>
+
+            <!-- CHARTS -->
+            <div class="charts">
+                <div class="chart-box">
+                    <h4>Monthly Usage (Animated)</h4>
+                    <canvas id="lineChart"></canvas>
+                </div>
+
+                <div class="chart-box">
+                    <h4>Stock Quantity</h4>
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+
+            <!-- TABLE -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Hydraulic Item</th>
+                        <th>Qty</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+
+
+
+</html>
